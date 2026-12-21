@@ -208,7 +208,10 @@ function setMode(s){satOn=s;$('#mapbox').classList.toggle('sat',s);$('#mSat').se
  labels();try{localStorage.setItem('brpSat',s?'1':'')}catch(e){}}
 $('#mMap').onclick=()=>setMode(false);$('#mSat').onclick=()=>setMode(true);
 let items=[],layers=[],selLayer=null,selKey=null,fitted=false;
-let touched=false;map.getContainer().addEventListener('pointerdown',()=>{touched=true},{passive:true});map.on('resize',()=>{if(!touched&&fitted&&A.length)map.fitBounds(L.latLngBounds(A.map(a=>[a[1],a[2]])),{padding:[12,12]})});
+let touched=false;map.getContainer().addEventListener('pointerdown',()=>{touched=true},{passive:true});map.on('resize',()=>{if(!touched&&fitted)home()});
+// opening view: Cherokee (southwest end) to Boone
+const HOME=L.latLngBounds([[35.45,-83.36],[36.25,-81.64]]);
+function home(){map.fitBounds(HOME,{padding:[10,10]})}
 const statusLayer=L.layerGroup().addTo(map);
 const mpLayer=L.layerGroup();
 let saved=false;try{saved=!!localStorage.getItem('brpSat')}catch(e){}
@@ -225,7 +228,7 @@ function drawMap(){statusLayer.clearLayers();layers=[];
    group[0].on('click',()=>select(i,false))}
   group.forEach(l=>statusLayer.addLayer(l));layers[i]=group});
  if(!mpLayer.getLayers().length)[0,100,200,300,400,469.1].forEach(m=>mpLayer.addLayer(L.marker(ll(m),{pane:'lbls',interactive:false,keyboard:false,icon:L.divIcon({className:'lbl',html:'MP '+Math.round(m),iconSize:null,iconAnchor:[-6,14]})})));
- if(!fitted){map.fitBounds(L.latLngBounds(A.map(a=>[a[1],a[2]])),{padding:[12,12]});fitted=true}}
+ if(!fitted){home();fitted=true}}
 
 // ---------- filters, info, list ----------
 const on={};
