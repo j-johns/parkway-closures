@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blue Ridge Parkway closures</title>
+<meta name="description" content="Live map of Blue Ridge Parkway road closures from the National Park Service road status page, with satellite view.">
+<meta property="og:title" content="Blue Ridge Parkway closures">
+<meta property="og:description" content="Which sections of the Blue Ridge Parkway are open or closed right now, on a map.">
+<meta name="theme-color" content="#1e3a4c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#0f171c);--ink:light-dark(#16232b,#e6ebee);--mut:light-dark(#56656e,#9aabb5);--rule:light-dark(#cfcbbd,#2c3a43);--card:light-dark(#fff,#16222a);--band:light-dark(#1e3a4c,#0b1418);--open:light-dark(#1d6f8a,#4fb3d4);--lane:light-dark(#c98700,#f0b429);--cw:light-dark(#c62828,#ff5a4e);--cm:light-dark(#7a3fa0,#c39aeb);--cx:light-dark(#7d1515,#ff9b8f);--warn:light-dark(#fff4d6,#2f2610)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--open);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;position:relative;overflow:hidden}
+header .wrap{position:relative;padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:62px}
+header h1{font-size:clamp(32px,6vw,52px);font-weight:700;max-width:22ch}
+.figs{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}
+.figs div{font-size:14px;color:#c9d8e0}
+.figs b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:#fff}
+.figs .r b{color:#ff8a80}
+.fresh{margin-top:16px;font-size:15px;color:#c9d8e0}
+.fresh b{color:#fff;font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7fd1a8;margin-right:6px}
+.dot.off{background:#f0b429}
+header svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:66px}
+</style>
+<header>
+  <div class="wrap">
+    <h1 id="title">Loading Parkway closures…</h1>
+    <div class="figs" id="figs"></div>
+    <div class="fresh" id="asof" role="status"></div>
+  </div>
+  <svg viewBox="0 0 1200 66" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 38 L90 20 L170 32 L260 10 L350 28 L430 16 L520 34 L610 8 L700 26 L790 14 L880 32 L960 12 L1050 28 L1130 18 L1200 30 V66 H0Z" fill="#2f5468"/>
+    <path d="M0 50 L110 36 L200 48 L300 30 L390 46 L480 34 L580 50 L670 32 L760 48 L860 36 L950 50 L1040 34 L1130 46 L1200 40 V66 H0Z" fill="#3f6d84"/>
+    <path d="M0 59 L140 49 L260 59 L380 47 L500 57 L620 47 L740 59 L860 49 L980 59 L1100 49 L1200 55 V66 H0Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<style>
+.alert{margin:12px auto 0;background:var(--warn);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;font-size:15px}
+.alert:empty{display:none}
+.changes{margin-top:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.changes h2{font-size:24px;margin-bottom:6px}
+.changes ul{margin:0;padding:0;list-style:none}
+.changes li{padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.changes li:first-child{border-top:0}
+.changes .to{font-weight:700}
+.changes[hidden]{display:none}
+</style>
+<div class="wrap">
+  <div class="alert" id="alert"></div>
+  <section class="changes" id="changes" hidden></section>
+</div>
+
+<style>
+.mapsec{padding-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--rule);border-radius:22px;background:var(--card);font-size:15px}
+.chip i{width:22px;height:0;border-top:5px solid var(--c);border-radius:3px}
+.chip i.d{border-top-style:dotted}
+.chip i.ring{width:12px;height:12px;border:2.5px solid var(--cw);border-radius:50%}
+.chip[aria-pressed=false]{opacity:.45}
+@media(max-width:600px){.bar{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.chip{flex:none}}
+.mapbox{position:relative;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+#map{height:clamp(340px,min(64vh,110vw),680px);background:#d9dccf}
+.mode{position:absolute;z-index:500;left:10px;top:10px;display:flex;border-radius:22px;background:#1e3a4c;padding:3px;box-shadow:0 1px 4px #0004}
+.mode button{min-height:38px;min-width:44px;padding:4px 14px;border:0;border-radius:19px;background:none;color:#c9d8e0;font-weight:600;font-size:15px}
+.mode button[aria-pressed=true]{background:#fff;color:#1e3a4c}
+.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important;font-size:22px!important}
+.leaflet-container{font:inherit}
+.leaflet-control-attribution{font-size:11px}
+/* status lines */
+.seg{stroke-linecap:round;stroke-linejoin:round;fill:none}
+.s-o,.s-u{stroke:var(--open)}.s-l{stroke:var(--lane)}.s-cw{stroke:var(--cw)}.s-cm{stroke:var(--cm)}.s-c{stroke:var(--cx)}.s-x{stroke:var(--mut)}
+.halo{stroke:#fff;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sat .halo{stroke:#000}
+.sat{--open:#38c6f0;--cw:#ff3b30;--cm:#d08bff;--lane:#ffc233;--cx:#ff8a80}
+.selp{stroke:#16232b;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sat .selp{stroke:#fff}
+.hit{stroke:#000;stroke-opacity:0;fill:none}
+.spot{stroke:#fff;stroke-width:2}
+.sat .spot{stroke:#000}
+.spot.p-o,.spot.p-u{fill:var(--open)}.spot.p-cw,.spot.p-c{fill:var(--cw)}.spot.p-cm{fill:var(--cm)}.spot.p-l{fill:var(--lane)}.spot.p-x{fill:var(--mut)}
+.fac{fill:#fff;stroke:var(--cw);stroke-width:2.5}
+.dim{opacity:.12}
+.lbl{background:none;border:0;white-space:nowrap;font-weight:700;font-size:12px;color:#16232b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.sat .lbl{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000}
+</style>
+<section class="mapsec wrap" aria-label="Map">
+  <div class="bar" id="chips"></div>
+  <div class="mapbox" id="mapbox">
+    <div id="map" role="region" aria-label="Map of the Blue Ridge Parkway colored by road status"></div>
+    <div class="mode" role="group" aria-label="Map style"><button id="mMap" type="button" aria-pressed="true">Map</button><button id="mSat" type="button" aria-pressed="false">Satellite</button></div>
+  </div>
+</section>
+
+<style>
+.info{margin-top:12px;background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--c,var(--rule));border-radius:10px;padding:14px 16px;min-height:92px}
+.info h3{font-size:26px}
+.info .m{color:var(--mut);font-size:15px;margin-top:2px}
+.info p{margin:8px 0 0}
+.info .raw{font-size:15px;color:var(--mut)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.links a.p{background:#1e3a4c;border-color:#1e3a4c;color:#fff}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:12px;color:#fff;background:var(--c);white-space:nowrap}
+.pill.u{background:transparent;color:var(--open);box-shadow:inset 0 0 0 2px var(--open)}
+</style>
+<section class="wrap" aria-live="polite">
+  <div class="info" id="info"><h3>Tap a section of the road</h3><div class="m">Or pick one from the list below. Dots are spur and access roads; rings are closed facilities.</div></div>
+</section>
+
+<style>
+.list{padding:28px 16px 12px}
+.list h2{font-size:32px;margin:18px 0 8px}
+.list h2:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:11px 4px;min-height:44px}
+.row .mp{font-weight:700;font-variant-numeric:tabular-nums}
+.row .n{font-weight:600}
+.row .x{grid-column:2/4;color:var(--mut);font-size:15px}
+.row.hide{display:none}
+@media(max-width:600px){.row{grid-template-columns:86px minmax(0,1fr)}.row .pill{grid-column:2;justify-self:start}.row .x{grid-column:2}}
+footer{padding:20px 16px calc(40px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px}
+footer a{color:var(--open)}
+</style>
+<section class="wrap list" id="list"></section>
+<footer class="wrap">
+  <p>Road status from the National Park Service <a href="https://www.nps.gov/blri/planyourvisit/roadclosures.htm">Blue Ridge Parkway road status page</a>, checked every 30 minutes. Always confirm with NPS before you go; park phone 828-348-3400. For US 441 through the Smokies see <a href="https://www.nps.gov/grsm">nps.gov/grsm</a>.</p>
+  <p>Road line © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>; mileposts are measured along it and can be off by a few tenths of a mile. Map and imagery: USGS The National Map. Not affiliated with the National Park Service.</p>
+  <p><a href="https://github.com/j-johns/parkway-closures/actions/workflows/update.yml">Site owner: run a check now</a> · <a href="https://github.com/j-johns/parkway-closures">Source</a></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const RAW='https://raw.githubusercontent.com/j-johns/parkway-closures/main/data/status.json';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={o:'Open',u:'Ungated (open)',l:'Ungated, lane closures',cw:'Closed: weather',cm:'Closed: maintenance',c:'Closed',x:'See notes',f:'Closed facility'};
+const COL={o:'var(--open)',u:'var(--open)',l:'var(--lane)',cw:'var(--cw)',cm:'var(--cm)',c:'var(--cx)',x:'var(--mut)',f:'var(--cw)'};
+const ORDER=['cw','cm','c','l','o','u','x','f'];
+const FMP=[['otter creek',60.8],['bluffs',241.1],['rocky knob cabin',174],['linn cove',304.4],['peaks of otter',86],['humpback rocks',5.8],['pisgah',408.6],['mabry mill',176.1],['craggy',364.5],['moses cone',294],['price',297],['crabtree',339.5],['linville falls',316.5],['doughton',241],['james river',63.6],['folk art',382],['waterrock',451.2],['graveyard',418.8],['mount mitchell',355.3],['otter lake',63.1],['roanoke mountain',120.3],['rocky knob',169],['smart view',154.5],['music center',213],['cumberland knob',217.5],['jeffress',272],['minerals',331],['little switzerland',334],['visitor center',384]];
+const CITY=[['Waynesboro',38.07,-78.89],['Buena Vista',37.73,-79.35],['Roanoke',37.27,-79.94],['Galax',36.66,-80.92],['Boone',36.22,-81.67],['Blowing Rock',36.135,-81.678],['Spruce Pine',35.915,-82.065],['Asheville',35.595,-82.55],['Hendersonville',35.318,-82.46],['Waynesville',35.488,-82.99],['Cherokee',35.477,-83.315]];
+let A=[];  // [milepost, lat, lon] along the road
+
+const ll=m=>{let lo=0,hi=A.length-2;while(lo<hi){const md=(lo+hi+1)>>1;if(A[md][0]<=m)lo=md;else hi=md-1}const a=A[lo],b=A[lo+1],t=Math.max(0,Math.min(1,(m-a[0])/(b[0]-a[0])));return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
+const pts=(s,e)=>[ll(s),...A.filter(a=>a[0]>s&&a[0]<e).map(a=>[a[1],a[2]]),ll(e)];
+const mpf=m=>Number.isInteger(m)?m+'.0':String(m);
+const mpr=(s,e)=>s==null?'':e==null?'MP '+mpf(s):'MP '+mpf(s)+'–'+mpf(e);
+const r1=n=>Math.round(n);
+
+function sat(la0,la1,lo0,lo1){const la=(la0+la1)/2,lo=(lo0+lo1)/2,dla=Math.max(.02,(la1-la0)*1.3),dlo=Math.max(.02,(lo1-lo0)*1.3);
+ const z=Math.max(6,Math.min(16,Math.round(Math.log2(360/dlo))));
+ return{apple:`https://maps.apple.com/?ll=${la.toFixed(5)},${lo.toFixed(5)}&spn=${dla.toFixed(4)},${dlo.toFixed(4)}&t=k`,google:`https://www.google.com/maps/@${la.toFixed(5)},${lo.toFixed(5)},${z}z/data=!3m1!1e3`}}
+function satFor(it){if(it.s==null)return null;const p=it.e!=null?pts(it.s,it.e):[ll(it.s)];const la=p.map(q=>q[0]),lo=p.map(q=>q[1]);
+ return it.e!=null?sat(Math.min(...la),Math.max(...la),Math.min(...lo),Math.max(...lo)):sat(la[0]-.012,la[0]+.012,lo[0]-.015,lo[0]+.015)}
+
+function cls(status,note){const s=String(status||'').toLowerCase(),n=String(note||'').toLowerCase();
+ if(/closed/.test(s))return /mainten/.test(n)?'cm':/weather/.test(n+' '+s)?'cw':'c';
+ if(/lane/.test(s))return 'l';if(/ungated/.test(s))return 'u';if(/open/.test(s))return 'o';return 'x'}
+const nums=t=>(String(t||'').match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+const raw=(a,b)=>esc(a)+(b?' — '+esc(b):'');
+
+function build(D){const items=[];
+ (D.rows||[]).forEach(r=>{const n=nums(r.mp);if(!n.length)return;const st=cls(r.status,r.note);
+  const base={n:r.crossroads||r.mp,st,x:r.note||'',status:r.status||'',state:r.state==='NC'?'NC':'VA'};
+  if(n.length>=2){const s=Math.min(n[0],n[1]),e=Math.max(n[0],n[1]);items.push({...base,k:'s',s,e})}
+  else items.push({...base,k:'p',s:n[0]});
+  const w=String(r.note||'').match(/closed:?\s*mp\s*(\d+(?:\.\d+)?)\s*[-–]\s*(?:mp\s*)?(\d+(?:\.\d+)?)/i);
+  if(w&&!['cw','cm','c'].includes(st))items.push({k:'w',s:+w[1],e:+w[2],n:'Closure within '+(r.crossroads||r.mp),st:'c',x:r.note,status:'Closed',state:base.state})});
+ [...(D.facilities||[]),...(D.trails||[])].forEach(t=>{const m=String(t).match(/(?:mile ?post|mp)\s*(\d+(?:\.\d+)?)/i);let s=m?+m[1]:null;
+  if(s==null){const f=FMP.find(f=>String(t).toLowerCase().includes(f[0]));if(f)s=f[1]}
+  items.push({k:'f',s,n:String(t).replace(/\s*(is|are|has been)\s+(temporarily\s+|permanently\s+)?closed\.?$/i,'')||String(t),st:'f',x:String(t),status:'Closed'})});
+ return items}
+
+// ---------- map ----------
+const map=L.map('map',{zoomControl:false,zoomSnap:.5,minZoom:6,maxZoom:18,attributionControl:true});
+L.control.zoom({position:'topright'}).addTo(map);
+map.attributionControl.setPrefix(false);
+const USGS='https://basemap.nationalmap.gov/arcgis/rest/services/';
+const topo=L.tileLayer(USGS+'USGSTopo/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:18,attribution:'<a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS</a> | Road © <a href="https://www.openstreetmap.org/copyright">OSM</a>'});
+const imagery=L.tileLayer(USGS+'USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:18,attribution:'Imagery <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS</a> | Road © <a href="https://www.openstreetmap.org/copyright">OSM</a>'});
+['halo','sel','segs','pts','lbls'].forEach((p,i)=>{map.createPane(p).style.zIndex=410+i*10});
+map.getPane('lbls').style.pointerEvents='none';
+map.setView([36.6,-80.9],7);
+const cities=L.layerGroup(CITY.map(c=>L.marker([c[1],c[2]],{pane:'lbls',interactive:false,icon:L.divIcon({className:'lbl',html:esc(c[0]),iconSize:null,iconAnchor:[-4,8]})})));
+let satOn=false;
+function labels(){const z=map.getZoom();
+ if(satOn&&z>=8)cities.addTo(map);else map.removeLayer(cities);
+ if(z>=9)mpLayer.addTo(map);else map.removeLayer(mpLayer)}
+function setMode(s){satOn=s;$('#mapbox').classList.toggle('sat',s);$('#mSat').setAttribute('aria-pressed',s);$('#mMap').setAttribute('aria-pressed',!s);
+ if(s){map.removeLayer(topo);imagery.addTo(map)}else{map.removeLayer(imagery);topo.addTo(map)}
+ labels();try{localStorage.setItem('brpSat',s?'1':'')}catch(e){}}
+$('#mMap').onclick=()=>setMode(false);$('#mSat').onclick=()=>setMode(true);
+let items=[],layers=[],selLayer=null,selKey=null,fitted=false;
+const statusLayer=L.layerGroup().addTo(map);
+const mpLayer=L.layerGroup();
+let saved=false;try{saved=!!localStorage.getItem('brpSat')}catch(e){}
+setMode(saved);map.on('zoomend',labels);
+function drawMap(){statusLayer.clearLayers();layers=[];
+ items.forEach((it,i)=>{const group=[];
+  if((it.k==='s'||it.k==='w')&&it.e!=null){const P=pts(Math.max(0,it.k==='w'?it.s-.4:it.s),it.k==='w'?it.e+.4:it.e);
+   const wgt=it.k==='w'?9:6;
+   group.push(L.polyline(P,{pane:'halo',className:'halo',weight:wgt+4,interactive:false}));
+   group.push(L.polyline(P,{pane:'segs',className:'seg s-'+it.st,weight:wgt,dashArray:it.st==='u'?'2 9':null,interactive:false}));
+   group.push(L.polyline(P,{pane:'segs',className:'hit',weight:24}).on('click',()=>select(i,false)))}
+  else if(it.s!=null){const p=ll(it.s);
+   group.push(it.k==='f'?L.circleMarker(p,{pane:'pts',className:'fac',radius:5}):L.circleMarker(p,{pane:'pts',className:'spot p-'+it.st,radius:6.5}));
+   group[0].on('click',()=>select(i,false))}
+  group.forEach(l=>statusLayer.addLayer(l));layers[i]=group});
+ if(!mpLayer.getLayers().length)[0,100,200,300,400,469.1].forEach(m=>mpLayer.addLayer(L.marker(ll(m),{pane:'lbls',interactive:false,icon:L.divIcon({className:'lbl',html:'MP '+Math.round(m),iconSize:null,iconAnchor:[-6,14]})})));
+ if(!fitted){map.fitBounds(L.latLngBounds(A.map(a=>[a[1],a[2]])),{padding:[12,12]});fitted=true}}
+
+// ---------- filters, info, list ----------
+const on={};
+function chips(){const present=ORDER.filter(s=>items.some(it=>it.st===s));present.forEach(s=>{if(!(s in on))on[s]=true});
+ $('#chips').innerHTML=present.map(s=>`<button type="button" class="chip" data-s="${s}" aria-pressed="${on[s]}" style="--c:${COL[s]}"><i class="${s==='u'?'d':s==='f'?'ring':''}"></i>${ST[s]}</button>`).join('')}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;on[s]=!on[s];b.setAttribute('aria-pressed',on[s]);paint()});
+function paint(){items.forEach((it,i)=>(layers[i]||[]).forEach(l=>{const el=l.getElement&&l.getElement();if(el)el.classList.toggle('dim',on[it.st]===false)}));
+ document.querySelectorAll('.row').forEach(r=>r.classList.toggle('hide',on[r.dataset.g]===false))}
+const label=it=>it.k==='w'?'Closed: construction':it.k==='p'&&!['o','u','l','x'].includes(it.st)?'Closed':ST[it.st];
+const pill=it=>`<span class="pill ${it.k==='s'&&it.st==='u'?'u':''}" style="--c:${COL[it.st]}">${esc(label(it))}</span>`;
+const key=it=>it.k+'|'+it.s+'|'+it.e+'|'+it.n;
+function select(i,zoom){const it=items[i];if(!it)return;selKey=key(it);
+ const len=it.e!=null?` · ${(it.e-it.s).toFixed(1)} mi`:'';
+ const kind=it.k==='p'?'Spur / access road · ':it.k==='f'?'Facility or trail · ':'';
+ const box=$('#info');box.style.setProperty('--c',COL[it.st]);const Ls=satFor(it);
+ box.innerHTML=`<h3>${esc(it.n)}</h3><div class="m">${kind}${mpr(it.s,it.e)||'Milepost not listed'}${len} &nbsp;${pill(it)}</div>`+
+  (it.k==='f'?`<p>${esc(it.x)}</p>`:`<p class="raw">NPS says: ${raw(it.status,it.x)}</p>`)+
+  (Ls?`<div class="links"><a class="p" href="${Ls.apple}" target="_blank" rel="noopener">Open in Apple Maps ↗</a><a href="${Ls.google}" target="_blank" rel="noopener">Google Maps ↗</a></div>`:'');
+ if(selLayer){map.removeLayer(selLayer);selLayer=null}
+ if(it.e!=null){selLayer=L.polyline(pts(it.s,it.e),{pane:'sel',className:'selp',weight:14,interactive:false}).addTo(map)}
+ if(zoom&&it.s!=null){if(it.e!=null)map.fitBounds(selLayer.getBounds(),{padding:[40,40],maxZoom:14});else map.setView(ll(it.s),14);
+  $('#mapbox').scrollIntoView({block:'start'})}}
+const row=(it,i)=>`<button type="button" class="row" data-i="${i}" data-g="${it.st}"><span class="mp">${mpr(it.s,it.e)||'—'}</span><span class="n">${esc(it.n)}</span>${pill(it)}${it.x&&it.k!=='f'?`<span class="x">${esc(it.x)}</span>`:''}</button>`;
+function list(){const ix=items.map((it,i)=>[it,i]);
+ const g=(t,f)=>{const r=ix.filter(([it])=>f(it));return r.length?`<h2>${t}</h2>`+r.map(q=>row(...q)).join(''):''};
+ $('#list').innerHTML=g('Virginia, MP 0–216.9',it=>it.k==='s'&&it.state==='VA')+g('North Carolina, MP 216.9–469.1',it=>it.k==='s'&&it.state==='NC')+g('Spur and access roads',it=>it.k==='p'||it.k==='w')+g('Facility and trail closures',it=>it.k==='f')}
+$('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)select(+r.dataset.i,true)});
+
+// ---------- header ----------
+const when=iso=>{const t=new Date(iso);if(isNaN(t))return'';const now=new Date(),same=t.toDateString()===now.toDateString();
+ return same?'today '+t.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):t.toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+let data=null;
+function header(){const seg=items.filter(it=>it.k==='s');const sum=f=>seg.filter(f).reduce((a,it)=>a+it.e-it.s,0);
+ const total=sum(()=>true),cl=it=>['cw','cm','c'].includes(it.st);const closed=sum(cl),wx=sum(it=>it.st==='cw'),mt=sum(it=>it.st==='cm'),ot=sum(it=>it.st==='c');
+ const nc=sum(it=>cl(it)&&it.state==='NC'),ncT=sum(it=>it.state==='NC'),open=sum(it=>['o','u','l'].includes(it.st));
+ const where=closed<1?'':nc/closed>.75?', most of them in North Carolina':nc/closed<.25?', most of them in Virginia':'';
+ const title=closed<1?'The whole Parkway is open':`${r1(closed)} of the Parkway's ${r1(total)} miles are closed${where}`;
+ $('#title').textContent=title;document.title=`${r1(closed)} mi closed · Blue Ridge Parkway`;
+ const f=[[wx,'closed for weather'],[mt,'closed for maintenance'],[ot,'closed, other reasons']].filter(q=>q[0]>=.5).map(q=>`<div class="r"><b>${r1(q[0])} mi</b>${q[1]}</div>`);
+ f.push(`<div><b>${r1(nc)} mi</b>of NC's ${r1(ncT)} miles closed</div>`,`<div><b>${r1(open)} mi</b>open or ungated</div>`);
+ $('#figs').innerHTML=f.join('');
+ const age=(Date.now()-Date.parse(data.checkedAt))/36e5,stale=!(age<8);
+ $('#asof').innerHTML=`<span class="dot ${stale?'off':''}"></span>NPS status as of <b>${esc(data.asOf||'unknown')}</b>${data.checkedAt?` · confirmed ${esc(when(data.checkedAt))}`:''}`;
+ const al=[];if(data.lastError)al.push(`The last check couldn't read nps.gov (${esc(data.lastError)}), so this may be out of date.`);
+ else if(stale)al.push('This hasn’t been confirmed against nps.gov for a while; check the NPS page before you go.');
+ $('#alert').innerHTML=al.join(' ');
+ const ch=Array.isArray(data.changes)?data.changes:[],box=$('#changes');
+ if(data.prevAsOf){box.hidden=false;box.innerHTML=`<h2>${ch.length?`What changed since ${esc(data.prevAsOf)}`:'No changes since '+esc(data.prevAsOf)}</h2>`+(ch.length?'<ul>'+ch.map(c=>`<li>${c.mp?'<b>MP '+esc(c.mp)+'</b> · ':''}${esc(c.crossroads)}: ${esc(c.from)} → <span class="to">${esc(c.to)}</span></li>`).join('')+'</ul>':'')}else box.hidden=true}
+
+function load(D){data=D;items=build(D);drawMap();chips();list();paint();header();
+ const i=selKey?items.findIndex(it=>key(it)===selKey):-1;if(i>=0)select(i,false)}
+
+// ---------- data ----------
+const ok=d=>d&&Array.isArray(d.rows)&&d.rows.length>20;
+async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function refresh(){const t=Math.floor(Date.now()/60000);let best=null;
+ for(const u of [RAW+'?t='+t,'data/status.json?t='+t]){try{const d=await getJSON(u);if(ok(d)&&(!best||Date.parse(d.checkedAt)>Date.parse(best.checkedAt)))best=d}catch(e){}}
+ if(best&&(!data||best.checkedAt!==data.checkedAt||best.asOf!==data.asOf))load(best);
+ else if(!best&&!data){$('#title').textContent='Couldn’t load the road status';$('#alert').textContent='Check your connection and reload, or see the NPS road status page.'}}
+(async()=>{try{A=await getJSON('data/route.json')}catch(e){$('#alert').textContent='Couldn’t load the road line; reload to try again.';return}
+ await refresh();setInterval(()=>{if(!document.hidden)refresh()},10*60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})})();
+}
+</script>
+</body>
+</html>

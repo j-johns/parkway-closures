@@ -1,0 +1,567 @@
+{
+ "asOf": "7:45 A.M, Sunday, December 20, 2026",
+ "lastUpdated": "December 20, 2026",
+ "checkedAt": "2026-12-21T00:00:00Z",
+ "rows": [
+  {
+   "state": "VA",
+   "mp": "0.0 - 2.2",
+   "crossroads": "Rockfish Gap (I-64) to VA Route 610 (Howardsville Turnpike)",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "2.2 - 4.4",
+   "crossroads": "VA Route 610 (Howardsville Turnpike) to VA Route 610 (Old Draft Drive)",
+   "status": "Ungated*",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "4.4 - 13.6",
+   "crossroads": "VA Route 610 (Old Draft Drive) to VA Route 664 (Lyndhurst Drive), including Humpback Rocks Visitor Center",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "13.6 - 16.1",
+   "crossroads": "VA Route 664 (Lyndhurst Drive) to VA Route 814 (Love Road)",
+   "status": "Ungated*",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "16.1 - 27.1",
+   "crossroads": "VA Route 814 (Love Road) to VA Route 56 (Tye River Road)",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "27.1 - 29.1",
+   "crossroads": "VA Route 56 (Tye River Road) to VA Route 603 (Irish Creek Road)",
+   "status": "Ungated*",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "29.1 - 45.5",
+   "crossroads": "VA Route 603 (Irish Creek Road) to US Route 60",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "VA",
+   "mp": "45.5 -61.4",
+   "crossroads": "US Route 60 to VA Route 130 (Elon Road)",
+   "status": "Open",
+   "note": "Intermittent, short-duration traffic stops may occur near MP 56.1 for construction-equipment crossings."
+  },
+  {
+   "state": "VA",
+   "mp": "61.4 - 66.3",
+   "crossroads": "VA Route 130 (Elon Road) to VA Route 501, including James River Visitor Center",
+   "status": "Open",
+   "note": "CLOSED: MP 63.5 - 63.9 around the James River Bridge for rehabilitation. Detour signs in place from Mp 61.4 - 64."
+  },
+  {
+   "state": "VA",
+   "mp": "66.3 - 76.4",
+   "crossroads": "VA Route 501 to Apple Orchard Parking Area",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "76.4 - 85.9",
+   "crossroads": "Apple Orchard Parking Area to VA Route 43 (Peaks Road), including Peaks of Otter Lodge",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "VA",
+   "mp": "85.9 - 91.0",
+   "crossroads": "VA Route 43 (Peaks Road) to Bearwallow Gap",
+   "status": "Ungated*",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "91.0 - 105.8",
+   "crossroads": "Bearwallow Gap to US Route 460",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "105.8 - 112.4",
+   "crossroads": "US Route 460 to VA Route 24 (Washington Avenue)",
+   "status": "Closed",
+   "note": "Temporary closure for winter maintenance activities."
+  },
+  {
+   "state": "VA",
+   "mp": "112.4 -121.4",
+   "crossroads": "VA Route 24 (Washington Avenue) to US Route 220",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "115.0",
+   "crossroads": "Explore Park Rd. (Roanoke River Pkwy)",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "120.3",
+   "crossroads": "Roanoke Mountain Loop",
+   "status": "Closed",
+   "note": "Until Further Notice"
+  },
+  {
+   "state": "VA",
+   "mp": "120.4",
+   "crossroads": "Mill Mountain Spur Road",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "121.4 - 135.9",
+   "crossroads": "US Route 220 to Adney Gap",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "135.9 - 167.2",
+   "crossroads": "Adney Gap to Rocky Knob Maintenance Area",
+   "status": "Ungated*",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "167.2 - 170.3",
+   "crossroads": "Rocky Knob Maintenance Area to VA Route 720 (Old Fields Rd), including Rocky Knob Picnic Area",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "170.3 - 198.4",
+   "crossroads": "VA Route 720 to VA Route 685 Turkey Ridge Road, including Mabry Mill & US Route 52",
+   "status": "Ungated*",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "198.4 - 199.0",
+   "crossroads": "VA Route 685 Turkey Ridge Road to Ranger Road/Fancy Gap Maintenance Area",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "199.0 - 200.1",
+   "crossroads": "Ranger Road/Fancy Gap Maintenance Area to Sunbelt/Autumnview Road",
+   "status": "Ungated*",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "200.1 - 202.1",
+   "crossroads": "Sunbelt/Autumnview Road to VA Route 608 (Old Appalachian Trail) Includes I-77 Crossing",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "VA",
+   "mp": "202.1 - 216.9 (State Line)",
+   "crossroads": "VA Route 608 to State Line",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "(State Line) 216.9 - 229.7",
+   "crossroads": "State Line to US-21",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "229.7 - 241.1",
+   "crossroads": "US-21 to Doughton Park Recreation Area and The Blufs Restaurant",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "241.1 - 249.3",
+   "crossroads": "NC-18 to S. Laurel Fork Rd/Rte 1613",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "249.3 - 261.2",
+   "crossroads": "S. Laurel Fork Rd/Rte 1613 to NC-16",
+   "status": "Ungated with sporadic single lane closures.",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "261.2 - 276.4",
+   "crossroads": "NC-16 to US 421",
+   "status": "Ungated with sporadic single lane closures",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "276.4 - 280.9",
+   "crossroads": "US 421 to US 221/421",
+   "status": "Ungated with sporadic single lane closures",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "280.9 - 285.5",
+   "crossroads": "US 221/421 to Bamboo Rd",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "285.5 - 288.0",
+   "crossroads": "Bamboo Gap to Aho Gap",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "288.0 - 290.8",
+   "crossroads": "Aho Gap to Green Hill Road",
+   "status": "Ungated",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "290.8 - 292.1",
+   "crossroads": "Green Hill Road to US Highway 321/221 Blowing Rock",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "292.1 - 294.5",
+   "crossroads": "US Highway 321/221 Blowing Rock to Sandy Flat Gap, including Moses Cone Manor",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "294.6 - 296.4",
+   "crossroads": "Sandy Flat Gap to Price Park Picnic Area",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "296.4 - 298.5",
+   "crossroads": "Price Park Picnic Area to Holloway Mountain Road",
+   "status": "Ungated",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "298.5 - 305.1",
+   "crossroads": "Holloway Mountain Road to US Highway 221 (Beacon Heights)",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "305.1 - 305.2",
+   "crossroads": "US Highway 221 to Beacon Heights Overlook",
+   "status": "Ungated",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "305.2 - 307.9",
+   "crossroads": "Beacon Heights Overlook to Roseboro Road",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "307.9 - 314.6",
+   "crossroads": "Roseboro Road to Shuffler Road/Parkway Road",
+   "status": "Ungated Closed",
+   "note": "Closed for winter maintenance activities."
+  },
+  {
+   "state": "NC",
+   "mp": "314.6 - 317.5",
+   "crossroads": "Shuffler Road/Parkway Road to US Highway 221 (Linville Falls)",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "316.5",
+   "crossroads": "Linville Falls Spur Road",
+   "status": "Open",
+   "note": "Linville Falls Campground and Picnic Area CLOSED for a Helene related closure."
+  },
+  {
+   "state": "NC",
+   "mp": "317.5 - 324.7",
+   "crossroads": "US Highway 221 to Jacksontown Access Road (Bear Den CG)",
+   "status": "Open",
+   "note": "Open with sporadic, short duration single lane closures between MP 317 - MP 344"
+  },
+  {
+   "state": "NC",
+   "mp": "324.7 - 330.9",
+   "crossroads": "Jacksontown Access Road to NC Highway 226 (Gillespie Gap)",
+   "status": "Open",
+   "note": "Open with sporadic, short duration single lane closures between MP 317 - MP 344"
+  },
+  {
+   "state": "NC",
+   "mp": "330.9 - 333.9",
+   "crossroads": "NC Highway 226 (Gillespie Gap) to Little Switzerland",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "333.9- 342.1",
+   "crossroads": "Little Switzerland to Victor Crossing",
+   "status": "Closed",
+   "note": "Weather Closure. Crabtree Falls Campground closed."
+  },
+  {
+   "state": "NC",
+   "mp": "342.1 - 344.2",
+   "crossroads": "Victor Crossing to NC Highway 80",
+   "status": "Ungated",
+   "note": "Open with sporadic, short duration single lane closures between MP 317 - MP 344"
+  },
+  {
+   "state": "NC",
+   "mp": "344.2 - 355.3",
+   "crossroads": "NC Highway 80 to Mount Mitchell State Park",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "355.3",
+   "crossroads": "Mount Mitchell State Park",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "355.3 - 364.5",
+   "crossroads": "NC Highway 128 to South of Craggy Gardens Tunnel, including Craggy Gardens Visitor Center",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "364.5 - 367.6",
+   "crossroads": "South of Craggy Gardens Tunnel to North of Craggy Gardens Picnic Area",
+   "status": "Closed",
+   "note": "Road Maintenance"
+  },
+  {
+   "state": "NC",
+   "mp": "367.6",
+   "crossroads": "USFS Road 63 (Stoney Fork Access Rd)",
+   "status": "Closed",
+   "note": "Until Further Notice (USFS Gate)"
+  },
+  {
+   "state": "NC",
+   "mp": "367.6 - 375.7",
+   "crossroads": "North of Craggy Gardens Picnic Area to Bull Gap (North of Elk Mountain/Ox Creek Road)",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "375.7",
+   "crossroads": "Ox Creek/Elk Mountain Access Road",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "375.7 - 381.9",
+   "crossroads": "Bull Gap (Elk Mountain/Ox Creek Road) to Folk Art Center",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "377.4",
+   "crossroads": "Craven Gap Access Road (Town Mountain Road)",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "381.9 - 382.8",
+   "crossroads": "Folk Art Center to Highway 70 (Tunnel Road)",
+   "status": "Ungated",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "382.8 - 384.1",
+   "crossroads": "Highway 70 (Tunnel Road) to Park Headquarters and Visitor Center",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "384.1 - 384.7",
+   "crossroads": "Park Headquarters and Visitor Center to Highway 74 (I-40 Exit 53A)",
+   "status": "Ungated",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "384.7 - 388.8",
+   "crossroads": "Highway 74 (I-40 Exit 53A) to Highway 25 (Hendersonville Road)",
+   "status": "Open",
+   "note": ""
+  },
+  {
+   "state": "NC",
+   "mp": "388.8 - 393.6",
+   "crossroads": "Highway 25 (Hendersonville Road) to NC Route 191 (Brevard Road)",
+   "status": "Open",
+   "note": "The contractor will implement short duration single-lane, daytime traffic control for the duration of the project."
+  },
+  {
+   "state": "NC",
+   "mp": "393.6 - 402.7",
+   "crossroads": "NC Route 191 (Brevard Road) to Stoney Bald",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "400.3",
+   "crossroads": "USFS Road 5000 (Bent Creek Access Road)",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "402.7 - 405.5",
+   "crossroads": "Stoney Bald to NC Highway 151 Access Road",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "405.5",
+   "crossroads": "NC Highway 151 Access Road",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "405.5 - 408.8",
+   "crossroads": "Elk Pasture Gap to Pisgah Store",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "408.8 - 411.9",
+   "crossroads": "Pisgah Store (Pisgah Campground and Inn) to US Route 276",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "411.9 - 418.7",
+   "crossroads": "US Route 276 to North of Graveyard Fields Overlook",
+   "status": "Closed",
+   "note": "Maintenance Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "418.7 - 420.2",
+   "crossroads": "North of Graveyard Fields Overlook to USFS Road 816 (Black Balsam)",
+   "status": "Closed",
+   "note": "Maintenance Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "420.2 - 423.2",
+   "crossroads": "USFS Road 816 (Black Balsam) to Beech Gap (NC Route 215)",
+   "status": "Closed",
+   "note": "Maintenance Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "423.2 - 443.0",
+   "crossroads": "Beech Gap (NC Route 215) to Balsam Gap (US Route 23/74)",
+   "status": "Closed",
+   "note": "Winter weather conditions"
+  },
+  {
+   "state": "NC",
+   "mp": "443.0 - 455.7",
+   "crossroads": "Balsam Gap (US Route 23/74) to Soco Gap (US Route 19)",
+   "status": "Closed",
+   "note": "Weather closure"
+  },
+  {
+   "state": "NC",
+   "mp": "455.7 - 469.1",
+   "crossroads": "Soco Gap (US Route 19) to US Route 441 thru Great Smoky Mtns. NP",
+   "status": "Closed",
+   "note": "Weather closure"
+  },
+  {
+   "state": "NC",
+   "mp": "458.2",
+   "crossroads": "Heintooga Spur Road",
+   "status": "Closed",
+   "note": "Weather Closure"
+  },
+  {
+   "state": "NC",
+   "mp": "469.1",
+   "crossroads": "US Route 441 thru Great Smoky Mountains National Park",
+   "status": "Closed",
+   "note": "Check with Great Smoky Mountains National Park for their road closure information: www.nps.gov/grsm"
+  }
+ ],
+ "facilities": [
+  "Otter Creek Restaurant (Milepost 60.8) south of Buena Vista, VA is closed.",
+  "Bluffs Lodge is closed.",
+  "Rocky Knob Cabins are closed.",
+  "Linn Cove Visitor Center is temporarily closed."
+ ],
+ "trails": [
+  "Dobie Mountain Trail at Humpback Rocks in VA (Milepost 6) has been permanently closed."
+ ],
+ "changes": [],
+ "prevAsOf": "",
+ "source": "https://www.nps.gov/blri/planyourvisit/roadclosures.htm",
+ "via": "seed",
+ "changedAt": "2026-12-21T00:00:00Z"
+}
