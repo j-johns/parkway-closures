@@ -198,7 +198,7 @@ const imagery=L.tileLayer(USGS+'USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',{max
 ['halo','sel','segs','pts','lbls'].forEach((p,i)=>{map.createPane(p).style.zIndex=410+i*10});
 map.getPane('lbls').style.pointerEvents='none';
 map.setView([36.6,-80.9],7);
-const cities=L.layerGroup(CITY.map(c=>L.marker([c[1],c[2]],{pane:'lbls',interactive:false,icon:L.divIcon({className:'lbl',html:esc(c[0]),iconSize:null,iconAnchor:[-4,8]})})));
+const cities=L.layerGroup(CITY.map(c=>L.marker([c[1],c[2]],{pane:'lbls',interactive:false,keyboard:false,icon:L.divIcon({className:'lbl',html:esc(c[0]),iconSize:null,iconAnchor:[-4,8]})})));
 let satOn=false;
 function labels(){const z=map.getZoom();
  if(satOn&&z>=8)cities.addTo(map);else map.removeLayer(cities);
@@ -208,6 +208,7 @@ function setMode(s){satOn=s;$('#mapbox').classList.toggle('sat',s);$('#mSat').se
  labels();try{localStorage.setItem('brpSat',s?'1':'')}catch(e){}}
 $('#mMap').onclick=()=>setMode(false);$('#mSat').onclick=()=>setMode(true);
 let items=[],layers=[],selLayer=null,selKey=null,fitted=false;
+let touched=false;map.getContainer().addEventListener('pointerdown',()=>{touched=true},{passive:true});map.on('resize',()=>{if(!touched&&fitted&&A.length)map.fitBounds(L.latLngBounds(A.map(a=>[a[1],a[2]])),{padding:[12,12]})});
 const statusLayer=L.layerGroup().addTo(map);
 const mpLayer=L.layerGroup();
 let saved=false;try{saved=!!localStorage.getItem('brpSat')}catch(e){}
@@ -223,7 +224,7 @@ function drawMap(){statusLayer.clearLayers();layers=[];
    group.push(it.k==='f'?L.circleMarker(p,{pane:'pts',className:'fac',radius:5}):L.circleMarker(p,{pane:'pts',className:'spot p-'+it.st,radius:6.5}));
    group[0].on('click',()=>select(i,false))}
   group.forEach(l=>statusLayer.addLayer(l));layers[i]=group});
- if(!mpLayer.getLayers().length)[0,100,200,300,400,469.1].forEach(m=>mpLayer.addLayer(L.marker(ll(m),{pane:'lbls',interactive:false,icon:L.divIcon({className:'lbl',html:'MP '+Math.round(m),iconSize:null,iconAnchor:[-6,14]})})));
+ if(!mpLayer.getLayers().length)[0,100,200,300,400,469.1].forEach(m=>mpLayer.addLayer(L.marker(ll(m),{pane:'lbls',interactive:false,keyboard:false,icon:L.divIcon({className:'lbl',html:'MP '+Math.round(m),iconSize:null,iconAnchor:[-6,14]})})));
  if(!fitted){map.fitBounds(L.latLngBounds(A.map(a=>[a[1],a[2]])),{padding:[12,12]});fitted=true}}
 
 // ---------- filters, info, list ----------
