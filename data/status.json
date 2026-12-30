@@ -1,7 +1,7 @@
 {
  "asOf": "7:45 A.M, Sunday, December 20, 2026",
  "lastUpdated": "December 20, 2026",
- "checkedAt": "2026-12-30T03:44:38Z",
+ "checkedAt": "2026-12-30T11:48:58Z",
  "rows": [
   {
    "state": "VA",
@@ -563,5 +563,6 @@
  "prevAsOf": "",
  "source": "https://www.nps.gov/blri/planyourvisit/roadclosures.htm",
  "via": "seed",
- "changedAt": "2026-12-21T00:00:00Z"
+ "changedAt": "2026-12-21T00:00:00Z",
+ "lastError": "couldn't load nps.gov (HTTP Error 500: Internal Server Error)"
 }
