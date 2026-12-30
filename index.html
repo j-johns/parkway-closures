@@ -60,6 +60,7 @@ header svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:66px}
 .changes li{padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
 .changes li:first-child{border-top:0}
 .changes .to{font-weight:700}
+.changes h3{font-size:19px;margin:10px 0 2px}.changes details{margin-top:8px;font-size:15px}.changes summary{cursor:pointer;min-height:32px;color:var(--mut)}
 .changes[hidden]{display:none}
 </style>
 <div class="wrap">
@@ -86,7 +87,7 @@ header svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:66px}
 .leaflet-control-attribution{font-size:11px}
 /* status lines */
 .seg{stroke-linecap:round;stroke-linejoin:round;fill:none}
-.s-o,.s-u{stroke:var(--open)}.s-l{stroke:var(--lane)}.s-cw{stroke:var(--cw)}.s-cm{stroke:var(--cm)}.s-c{stroke:var(--cx)}.s-x{stroke:var(--mut)}
+.s-o,.s-u{stroke:var(--open)}.s-l{stroke:var(--lane)}.s-cw{stroke:var(--cw)}.s-cm{stroke:var(--cm)}.s-c,.s-na{stroke:var(--cx)}.s-x{stroke:var(--mut)}
 .halo{stroke:#fff;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .sat .halo{stroke:#000}
 .sat{--open:#38c6f0;--cw:#ff3b30;--cm:#d08bff;--lane:#ffc233;--cx:#ff8a80}
@@ -95,7 +96,7 @@ header svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:66px}
 .hit{stroke:#000;stroke-opacity:0;fill:none}
 .spot{stroke:#fff;stroke-width:2}
 .sat .spot{stroke:#000}
-.spot.p-o,.spot.p-u{fill:var(--open)}.spot.p-cw,.spot.p-c{fill:var(--cw)}.spot.p-cm{fill:var(--cm)}.spot.p-l{fill:var(--lane)}.spot.p-x{fill:var(--mut)}
+.spot.p-o,.spot.p-u{fill:var(--open)}.spot.p-cw{fill:var(--cw)}.spot.p-c,.spot.p-na{fill:var(--cx)}.spot.p-cm{fill:var(--cm)}.spot.p-l{fill:var(--lane)}.spot.p-x{fill:var(--mut)}
 .fac{fill:#fff;stroke:var(--cw);stroke-width:2.5}
 .dim{opacity:.12}
 .lbl{background:none;border:0;white-space:nowrap;font-weight:700;font-size:12px;color:#16232b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
@@ -151,9 +152,9 @@ footer a{color:var(--open)}
 const RAW='https://raw.githubusercontent.com/j-johns/parkway-closures/main/data/status.json';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ST={o:'Open',u:'Ungated (open)',l:'Ungated, lane closures',cw:'Closed: weather',cm:'Closed: maintenance',c:'Closed',x:'See notes',f:'Closed facility'};
-const COL={o:'var(--open)',u:'var(--open)',l:'var(--lane)',cw:'var(--cw)',cm:'var(--cm)',c:'var(--cx)',x:'var(--mut)',f:'var(--cw)'};
-const ORDER=['cw','cm','c','l','o','u','x','f'];
+const ST={o:'Open',u:'Ungated (open)',l:'Ungated, lane closures',cw:'Closed: weather',cm:'Closed: maintenance',c:'Closed',na:'No Parkway access',x:'See NPS notes',f:'Closed facility'};
+const COL={o:'var(--open)',u:'var(--open)',l:'var(--lane)',cw:'var(--cw)',cm:'var(--cm)',c:'var(--cx)',na:'var(--cx)',x:'var(--mut)',f:'var(--cw)'};
+const ORDER=['cw','cm','c','na','l','o','u','x','f'];
 const FMP=[['otter creek',60.8],['bluffs',241.1],['rocky knob cabin',174],['linn cove',304.4],['peaks of otter',86],['humpback rocks',5.8],['pisgah',408.6],['mabry mill',176.1],['craggy',364.5],['moses cone',294],['price',297],['crabtree',339.5],['linville falls',316.5],['doughton',241],['james river',63.6],['folk art',382],['waterrock',451.2],['graveyard',418.8],['mount mitchell',355.3],['otter lake',63.1],['roanoke mountain',120.3],['rocky knob',169],['smart view',154.5],['music center',213],['cumberland knob',217.5],['jeffress',272],['minerals',331],['little switzerland',334],['visitor center',384]];
 const CITY=[['Waynesboro',38.07,-78.89],['Buena Vista',37.73,-79.35],['Roanoke',37.27,-79.94],['Galax',36.66,-80.92],['Boone',36.22,-81.67],['Blowing Rock',36.135,-81.678],['Spruce Pine',35.915,-82.065],['Asheville',35.595,-82.55],['Hendersonville',35.318,-82.46],['Waynesville',35.488,-82.99],['Cherokee',35.477,-83.315]];
 let A=[];  // [milepost, lat, lon] along the road
@@ -170,19 +171,41 @@ function sat(la0,la1,lo0,lo1){const la=(la0+la1)/2,lo=(lo0+lo1)/2,dla=Math.max(.
 function satFor(it){if(it.s==null)return null;const p=it.e!=null?pts(it.s,it.e):[ll(it.s)];const la=p.map(q=>q[0]),lo=p.map(q=>q[1]);
  return it.e!=null?sat(Math.min(...la),Math.max(...la),Math.min(...lo),Math.max(...lo)):sat(la[0]-.012,la[0]+.012,lo[0]-.015,lo[0]+.015)}
 
-function cls(status,note){const s=String(status||'').toLowerCase(),n=String(note||'').toLowerCase();
- if(/closed/.test(s))return /mainten/.test(n)?'cm':/weather/.test(n+' '+s)?'cw':'c';
+// A note can override the status column: "Ungated* — Winter weather closure" is closed.
+// Ignore clauses about what happens "when open", lane closures, and closed facilities.
+const FACW=/campground|picnic area|visitor center|restaurant|lodge|cabins|\bstore\b/i;
+const clauses=t=>String(t||'').split(/(?<=[.;])\s+/);
+const relevant=t=>clauses(t).filter(c=>!/^\s*when open/i.test(c)&&!(FACW.test(c)&&!/weather|winter|road|parkway/i.test(c)));
+const RANGE=/(?:closed|closure)[^.;]*?\bmp\s*(\d+(?:\.\d+)?)\s*[-–]\s*(?:mp\s*)?(\d+(?:\.\d+)?)/i;
+const isC=st=>['cw','cm','c','na'].includes(st);
+function cls(status,note,skip){const s=String(status||'').toLowerCase();
+ const n=relevant(note).filter(c=>c!==skip).join(' ').toLowerCase().replace(/single[- ]lane closures?/g,'');
+ if(/no parkway access/.test(n))return 'na';
+ if(/closed/.test(s)||/closure|closed/.test(n))return /mainten/.test(n)?'cm':/weather|winter|snow|ice/.test(n+' '+s)?'cw':'c';
  if(/lane/.test(s))return 'l';if(/ungated/.test(s))return 'u';if(/open/.test(s))return 'o';return 'x'}
 const nums=t=>(String(t||'').match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+function rcls(mp,status,note){const n=nums(mp);let skip=null;
+ if(n.length>=2){const s=Math.min(n[0],n[1]),e=Math.max(n[0],n[1]);
+  for(const c of relevant(note)){const m=c.match(RANGE);if(!m)continue;const a=Math.min(+m[1],+m[2]),b=Math.max(+m[1],+m[2]);
+   if(a>=s-.05&&b<=e+.05&&(a>s+.05||b<e-.05)){skip=c;break}}}
+ return cls(status,note,skip)}
 const raw=(a,b)=>esc(a)+(b?' — '+esc(b):'');
 
 function build(D){const items=[];
- (D.rows||[]).forEach(r=>{const n=nums(r.mp);if(!n.length)return;const st=cls(r.status,r.note);
-  const base={n:r.crossroads||r.mp,st,x:r.note||'',status:r.status||'',state:r.state==='NC'?'NC':'VA'};
-  if(n.length>=2){const s=Math.min(n[0],n[1]),e=Math.max(n[0],n[1]);items.push({...base,k:'s',s,e})}
-  else items.push({...base,k:'p',s:n[0]});
-  const w=String(r.note||'').match(/closed:?\s*mp\s*(\d+(?:\.\d+)?)\s*[-–]\s*(?:mp\s*)?(\d+(?:\.\d+)?)/i);
-  if(w&&!['cw','cm','c'].includes(st))items.push({k:'w',s:+w[1],e:+w[2],n:'Closure within '+(r.crossroads||r.mp),st:'c',x:r.note,status:'Closed',state:base.state})});
+ (D.rows||[]).forEach(r=>{const n=nums(r.mp);if(!n.length)return;
+  const state=r.state==='NC'?'NC':'VA',base={x:r.note||'',status:r.status||'',state};
+  if(n.length<2){items.push({...base,k:'p',s:n[0],n:r.crossroads||r.mp,st:cls(r.status,r.note)});return}
+  const s=Math.min(n[0],n[1]),e=Math.max(n[0],n[1]);let part=null,skip=null;
+  for(const c of relevant(r.note)){const m=c.match(RANGE);if(!m)continue;const a=Math.min(+m[1],+m[2]),b=Math.max(+m[1],+m[2]);
+   if(a>=s-.05&&b<=e+.05&&(a>s+.05||b<e-.05)){part=[Math.max(a,s),Math.min(b,e)];skip=c;break}}
+  const st=cls(r.status,r.note,skip),name=r.crossroads||r.mp;
+  if(!part){items.push({...base,k:'s',s,e,n:name,st});return}
+  const pst=cls('closed',skip);
+  if(isC(st)){ // NPS lists the section as closed but names a smaller closed stretch
+   if(part[0]>s)items.push({...base,k:'s',s,e:part[0],n:name+' (outside the listed closure)',st:'x'});
+   items.push({...base,k:'s',s:part[0],e:part[1],n:name+' (listed closure)',st:pst});
+   if(e>part[1])items.push({...base,k:'s',s:part[1],e,n:name+' (outside the listed closure)',st:'x'})}
+  else{items.push({...base,k:'s',s,e,n:name,st});items.push({...base,k:'w',s:part[0],e:part[1],n:'Closure within '+name,st:pst})}});
  [...(D.facilities||[]),...(D.trails||[])].forEach(t=>{const m=String(t).match(/(?:mile ?post|mp)\s*(\d+(?:\.\d+)?)/i);let s=m?+m[1]:null;
   if(s==null){const f=FMP.find(f=>String(t).toLowerCase().includes(f[0]));if(f)s=f[1]}
   items.push({k:'f',s,n:String(t).replace(/\s*(is|are|has been)\s+(temporarily\s+|permanently\s+)?closed\.?$/i,'')||String(t),st:'f',x:String(t),status:'Closed'})});
@@ -237,7 +260,7 @@ function chips(){const present=ORDER.filter(s=>items.some(it=>it.st===s));presen
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;on[s]=!on[s];b.setAttribute('aria-pressed',on[s]);paint()});
 function paint(){items.forEach((it,i)=>(layers[i]||[]).forEach(l=>{const el=l.getElement&&l.getElement();if(el)el.classList.toggle('dim',on[it.st]===false)}));
  document.querySelectorAll('.row').forEach(r=>r.classList.toggle('hide',on[r.dataset.g]===false))}
-const label=it=>it.k==='w'?'Closed: construction':it.k==='p'&&!['o','u','l','x'].includes(it.st)?'Closed':ST[it.st];
+const label=it=>it.k==='w'?'Closed: construction':it.st==='na'?'No Parkway access':it.k==='p'&&isC(it.st)?'Closed':ST[it.st];
 const pill=it=>`<span class="pill ${it.k==='s'&&it.st==='u'?'u':''}" style="--c:${COL[it.st]}">${esc(label(it))}</span>`;
 const key=it=>it.k+'|'+it.s+'|'+it.e+'|'+it.n;
 function select(i,zoom){const it=items[i];if(!it)return;selKey=key(it);
@@ -262,7 +285,7 @@ const when=iso=>{const t=new Date(iso);if(isNaN(t))return'';const now=new Date()
  return same?'today '+t.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):t.toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
 let data=null;
 function header(){const seg=items.filter(it=>it.k==='s');const sum=f=>seg.filter(f).reduce((a,it)=>a+it.e-it.s,0);
- const total=sum(()=>true),cl=it=>['cw','cm','c'].includes(it.st);const closed=sum(cl),wx=sum(it=>it.st==='cw'),mt=sum(it=>it.st==='cm'),ot=sum(it=>it.st==='c');
+ const total=sum(()=>true),cl=it=>isC(it.st);const closed=sum(cl),wx=sum(it=>it.st==='cw'),mt=sum(it=>it.st==='cm'),ot=sum(it=>it.st==='c');
  const nc=sum(it=>cl(it)&&it.state==='NC'),ncT=sum(it=>it.state==='NC'),open=sum(it=>['o','u','l'].includes(it.st));
  const where=closed<1?'':nc/closed>.75?', most of them in North Carolina':nc/closed<.25?', most of them in Virginia':'';
  const title=closed<1?'The whole Parkway is open':`${r1(closed)} of the Parkway's ${r1(total)} miles are closed${where}`;
@@ -276,7 +299,18 @@ function header(){const seg=items.filter(it=>it.k==='s');const sum=f=>seg.filter
  else if(stale)al.push('This hasn’t been confirmed against nps.gov for a while; check the NPS page before you go.');
  $('#alert').innerHTML=al.join(' ');
  const ch=Array.isArray(data.changes)?data.changes:[],box=$('#changes');
- if(data.prevAsOf){box.hidden=false;box.innerHTML=`<h2>${ch.length?`What changed since ${esc(data.prevAsOf)}`:'No changes since '+esc(data.prevAsOf)}</h2>`+(ch.length?'<ul>'+ch.map(c=>`<li>${c.mp?'<b>MP '+esc(c.mp)+'</b> · ':''}${esc(c.crossroads)}: ${esc(c.from)} → <span class="to">${esc(c.to)}</span></li>`).join('')+'</ul>':'')}else box.hidden=true}
+ if(data.prevAsOf){box.hidden=false;
+  const sp=t=>{t=String(t||'');const i=t.indexOf(' — ');return i<0?[t,'']:[t.slice(0,i),t.slice(i+3)]};
+  const G={closed:[],opened:[],other:[],notes:[]};
+  ch.forEach(c=>{if(!c.mp||/not listed/.test(c.from)||/no longer listed/.test(c.to)){G.other.push(c);return}
+   const f=rcls(c.mp,...sp(c.from)),t=rcls(c.mp,...sp(c.to));
+   (isC(t)&&!isC(f)?G.closed:isC(f)&&!isC(t)?G.opened:f!==t?G.other:G.notes).push(c)});
+  const li=c=>`<li>${c.mp?'<b>MP '+esc(c.mp)+'</b> · ':''}${esc(c.crossroads)}: ${esc(c.from)} → <span class="to">${esc(c.to)}</span></li>`;
+  const grp=(t,a)=>a.length?`<h3>${t} (${a.length})</h3><ul>${a.map(li).join('')}</ul>`:'';
+  const big=G.closed.length+G.opened.length+G.other.length;
+  box.innerHTML=`<h2>${big?'What changed since '+esc(data.prevAsOf):'No sections opened or closed since '+esc(data.prevAsOf)}</h2>`+
+   grp('Now closed',G.closed)+grp('Reopened',G.opened)+grp('Other changes',G.other)+
+   (G.notes.length?`<details><summary>${G.notes.length} note${G.notes.length>1?'s':''} reworded, same status</summary><ul>${G.notes.map(li).join('')}</ul></details>`:'')}else box.hidden=true}
 
 function load(D){data=D;items=build(D);drawMap();chips();list();paint();header();
  const i=selKey?items.findIndex(it=>key(it)===selKey):-1;if(i>=0)select(i,false)}
