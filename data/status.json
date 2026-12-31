@@ -1,5 +1,5 @@
 {
- "asOf": "7:45 A.M, Thursday, December 31, 2026",
+ "asOf": "2:45 P.M, Thursday, December 31, 2026",
  "lastUpdated": "December 31, 2026",
  "rows": [
   {
@@ -63,7 +63,7 @@
    "mp": "61.4 - 66.3",
    "crossroads": "VA Route 130 (Elon Road) to VA Route 501, including James River Visitor Center",
    "status": "Closed",
-   "note": "Full closure due to a winter weather closure. When open, still CLOSED: MP 63.5 - 63.9 around the James River Bridge for rehabilitation. Detour signs in place from Mp 61.4 - 64."
+   "note": "CLOSED: MP 63.5 - 63.9 around the James River Bridge for rehabilitation. Detour signs in place from Mp 61.4 - 64."
   },
   {
    "state": "VA",
@@ -97,8 +97,8 @@
    "state": "VA",
    "mp": "105.8 - 112.4",
    "crossroads": "US Route 460 to VA Route 24 (Washington Avenue)",
-   "status": "Closed",
-   "note": "Winter weather closure"
+   "status": "Open",
+   "note": ""
   },
   {
    "state": "VA",
@@ -217,7 +217,7 @@
    "mp": "261.2 - 276.4",
    "crossroads": "NC-16 to US 421",
    "status": "Ungated with sporadic single lane closures",
-   "note": "Full winter weather closure"
+   "note": "MM 276 - MM 270 winter weather closure"
   },
   {
    "state": "NC",
@@ -558,10 +558,29 @@
  "trails": [
   "Dobie Mountain Trail at Humpback Rocks in VA (Milepost 6) has been permanently closed."
  ],
- "changes": [],
- "prevAsOf": "6:45 A.M, Wednesday, December 30, 2026",
- "checkedAt": "2026-12-31T15:43:56Z",
- "changedAt": "2026-12-31T15:43:56Z",
+ "changes": [
+  {
+   "mp": "61.4 - 66.3",
+   "crossroads": "VA Route 130 (Elon Road) to VA Route 501, including James River Visitor Center",
+   "from": "Closed — Full closure due to a winter weather closure. When open, still CLOSED: MP 63.5 - 63.9 around the James River Bridge for rehabilitation. Detour signs in place from Mp 61.4 - 64.",
+   "to": "Closed — CLOSED: MP 63.5 - 63.9 around the James River Bridge for rehabilitation. Detour signs in place from Mp 61.4 - 64."
+  },
+  {
+   "mp": "105.8 - 112.4",
+   "crossroads": "US Route 460 to VA Route 24 (Washington Avenue)",
+   "from": "Closed — Winter weather closure",
+   "to": "Open"
+  },
+  {
+   "mp": "261.2 - 276.4",
+   "crossroads": "NC-16 to US 421",
+   "from": "Ungated with sporadic single lane closures — Full winter weather closure",
+   "to": "Ungated with sporadic single lane closures — MM 276 - MM 270 winter weather closure"
+  }
+ ],
+ "prevAsOf": "7:45 A.M, Thursday, December 31, 2026",
+ "checkedAt": "2026-12-31T21:51:20Z",
+ "changedAt": "2026-12-31T21:51:20Z",
  "source": "https://www.nps.gov/blri/planyourvisit/roadclosures.htm",
  "via": "github-actions"
 }
